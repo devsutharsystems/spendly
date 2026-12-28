@@ -64,12 +64,32 @@ Open http://127.0.0.1:5001 in your browser.
 
 ## Running Tests
 
+Run the automated test suite using:
+
 ```bash
 python -m pytest -q
 ```
+
+## Troubleshooting
+
+### Application won't start
+
+- Make sure your virtual environment is activated.
+- Install the required dependencies using `pip install -r requirements.txt`.
+- If port `5001` is already in use, stop the process using it before restarting the application.
+
+### Tests won't run
+
+- Confirm that your virtual environment is activated.
+- Make sure all dependencies are installed.
+- Run the test command from the project's root directory.
 
 ## Contributing
 
 Contributions, bug reports, and suggestions are welcome.
 
 Please test your changes before submitting a pull request.
+
+## License
+
+See the repository for licensing information.
