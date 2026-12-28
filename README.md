@@ -108,6 +108,8 @@ To enable it during local development:
 FLASK_DEBUG=1 python app.py
 ```
 
+Debug mode is enabled only when `FLASK_DEBUG` is set to `1`.
+
 Do not enable debug mode in production.
 
 ### 5. Run the application
@@ -138,15 +140,40 @@ python -m pytest -q
 - Install all required dependencies using `pip install -r requirements.txt`.
 - If port `5001` is already in use, stop the process using it before restarting the application.
 
+### Missing Python dependencies
+
+If you encounter `ModuleNotFoundError` or missing package errors:
+
+1. Make sure your virtual environment is activated.
+2. Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Environment configuration issues
+
+If the application does not behave as expected with environment variables, check that:
+
+- Environment variables are set in the terminal before starting the application.
+- Variable names are spelled correctly.
+- `SECRET_KEY` contains a non-empty value if you want to use a persistent session key.
+- `FLASK_DEBUG` is set to `1` only when debug mode is intentionally enabled.
+
+Spendly reads these values from the process environment; do not assume that a `.env` file is automatically loaded.
+
+### Invalid SECRET_KEY or FLASK_DEBUG settings
+
+- Set `SECRET_KEY` to a secure, non-empty value.
+- Keep the secret private and avoid committing it to version control.
+- Set `FLASK_DEBUG=1` to enable debug mode during local development.
+- Leave debug mode disabled in production.
+
 ### Tests won't run
 
 - Confirm that your virtual environment is activated.
 - Make sure all dependencies are installed.
 - Run the test command from the project's root directory.
-
-### Sessions expire after restarting
-
-If no persistent `SECRET_KEY` is configured, Spendly generates a new random key whenever the application starts. Set a persistent `SECRET_KEY` to avoid invalidating existing sessions on restart.
 
 ## Contributing
 
