@@ -62,6 +62,36 @@ python app.py
 
 Open http://127.0.0.1:5001 in your browser.
 
+## Environment Configuration
+
+Spendly supports environment variables for local configuration.
+
+### SECRET_KEY
+
+Flask uses `SECRET_KEY` to sign session cookies.
+
+Set a persistent secret before starting the application:
+
+```bash
+export SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+```
+
+Keep this value private and never commit it to the repository.
+
+If `SECRET_KEY` is not provided, Spendly generates a random key when the application starts. Existing sessions will be invalidated when the application restarts.
+
+### FLASK_DEBUG
+
+Debug mode is disabled by default.
+
+To enable it during local development:
+
+```bash
+FLASK_DEBUG=1 python app.py
+```
+
+Do not enable debug mode in production.
+
 ## Running Tests
 
 Run the automated test suite using:
